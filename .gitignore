@@ -1,6 +1,7 @@
-/.build
-/.idea
-/vendor
-/.php-cs-fixer.cache
-/.phpunit.result.cache
+.build/
+.idea/
+.php-cs-fixer.cache
+.phpunit.result.cache
+vendor/
+.DS_Store
 MIGRATION.md
