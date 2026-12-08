@@ -32,16 +32,16 @@ composer migration       # rector process -c rector.php
 
 ## Testing
 
-- PHPUnit 11 or 12, config in `phpunit.xml`, suite `tests/src`. Risky tests and warnings fail the run
-- Coverage reports go to `.build/coverage` (Clover, HTML, JUnit)
-- CI (`.github/workflows/tests.yml`) calls a reusable workflow from `konradmichalik/reusable-github-actions` on every push, across PHP 8.2 to 8.5 with `highest` and `lowest` dependencies. `cgl.yml` calls the matching reusable CGL workflow, whose steps are defined in that repository
+- PHPUnit 11, 12 or 13, config in `phpunit.xml`, suite `tests/src`. Risky tests and warnings fail the run
+- Coverage reports go to `.build/coverage` (Clover)
+- CI (`.github/workflows/tests.yml`) calls a reusable workflow from `konradmichalik/reusable-github-actions` on pushes to `main` and `renovate/**` and on pull requests, across PHP 8.2 to 8.5 with `highest` and `lowest` dependencies. `cgl.yml` calls the matching reusable CGL workflow, whose steps are defined in that repository
 - Write a test for new behavior and for every bug fix
 
 ## Code style and linting
 
 - PHP CS Fixer with `konradmichalik/php-cs-fixer-preset` (`.php-cs-fixer.php`), file header generated from `composer.json`
 - PHPStan at level `max` over `src` and `tests/src`, with `phpstan-phpunit`
-- Rector (`rector.php`) with `UP_TO_PHP_82` plus dead code, code quality and type declaration sets. Run it on demand via `composer migration`, it is not part of `composer lint`
+- Rector (`rector.php`) with the PHP set derived from `require.php` in `composer.json` plus dead code, code quality and type declaration sets. Run it on demand via `composer migration`, it is not part of `composer lint`
 - `composer normalize` keeps `composer.json` sorted (`ergebnis/composer-normalize`)
 - EditorConfig (`ec` via `armin/editorconfig-cli`): UTF-8, LF, 4 spaces, tabs in JSON and NEON, 2 spaces in YAML
 - Every PHP file starts with `declare(strict_types=1);` and the license header

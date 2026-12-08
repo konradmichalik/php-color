@@ -8,7 +8,7 @@
 [![CGL](https://img.shields.io/github/actions/workflow/status/konradmichalik/php-color/cgl.yml?label=cgl&logo=github)](https://github.com/konradmichalik/php-color/actions/workflows/cgl.yml)
 [![Tests](https://img.shields.io/github/actions/workflow/status/konradmichalik/php-color/tests.yml?label=tests&logo=github)](https://github.com/konradmichalik/php-color/actions/workflows/tests.yml)
 [![Supported PHP Versions](https://img.shields.io/packagist/dependency-v/konradmichalik/php-color/php?logo=php)](https://packagist.org/packages/konradmichalik/php-color)
-[![License](https://img.shields.io/packagist/l/konradmichalik/php-color)](LICENSE)
+[![License](https://img.shields.io/packagist/l/konradmichalik/php-color)](LICENSE.md)
 
 </div>
 
@@ -140,4 +140,4 @@ Please have a look at [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## 📄 License
 
-This project is licensed under [GPL-2.0-or-later](LICENSE).
+This project is licensed under [GPL-2.0-or-later](LICENSE.md).

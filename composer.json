@@ -25,13 +25,13 @@
 		"php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0"
 	},
 	"require-dev": {
-		"armin/editorconfig-cli": "^2.0",
-		"ergebnis/composer-normalize": "^2.42",
-		"konradmichalik/php-cs-fixer-preset": "^0.2.0",
-		"phpstan/phpstan": "^2.0",
-		"phpstan/phpstan-phpunit": "^2.0",
-		"phpunit/phpunit": "^11.0 || ^12.0",
-		"rector/rector": "^2.0"
+		"armin/editorconfig-cli": "^2.2.1",
+		"ergebnis/composer-normalize": "^2.59.0",
+		"konradmichalik/php-cs-fixer-preset": "^0.4.0",
+		"phpstan/phpstan": "^2.4.0",
+		"phpstan/phpstan-phpunit": "^1.0 || ^2.0",
+		"phpunit/phpunit": "^11.0 || ^12.0 || ^13.0",
+		"rector/rector": "^2.9.3"
 	},
 	"autoload": {
 		"psr-4": {
@@ -67,7 +67,7 @@
 			"@lint:php"
 		],
 		"lint:composer": "@fix:composer --dry-run",
-		"lint:editorconfig": "ec",
+		"lint:editorconfig": "ec --git-only",
 		"lint:php": "@fix:php --dry-run",
 		"migration": [
 			"@migration:rector"
