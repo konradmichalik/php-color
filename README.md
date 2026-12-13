@@ -38,10 +38,10 @@ composer require konradmichalik/php-color
 ```php
 use KonradMichalik\Color\Color;
 
-$color = Color::fromHex('#3366cc');
+$background = Color::fromString('rgb(34, 34, 34)');
 
-$color->toRgb()->toCssString();   // "rgb(51, 102, 204)"
-$color->optimalTextColor()->toHex(); // "#ffffff"
+$background->toHex();                     // "#222222"
+$background->optimalTextColor()->toHex(); // "#ffffff"
 ```
 
 ## ⚡ Usage
