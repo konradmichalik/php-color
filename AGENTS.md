@@ -15,7 +15,7 @@
 - `src/Hashing/`: `HashStrategy` interface with `Crc32Strategy` and `Sha256HslStrategy`
 - `src/Exception/`: `Exception` and `InvalidColorValue`
 - `tests/src/`: PHPUnit tests (`ColorTest`, `RgbTest`, `HslTest`, `ColorHasherTest`)
-- `.github/workflows/`: `cgl.yml`, `tests.yml`, `release.yml`
+- `.github/workflows/`: `cgl.yml`, `tests.yml`, `release.yml`, `docs-check.yml` (repo-docs check-docs and markdownlint, blocking)
 
 ## Development commands
 

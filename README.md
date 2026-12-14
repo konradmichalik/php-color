@@ -12,18 +12,17 @@
 
 </div>
 
-A small, **framework-agnostic** PHP library for color conversion, luminance,
-contrast and deterministic string-to-color hashing. No runtime dependencies.
+A small, **framework-agnostic** PHP library for color conversion, luminance, contrast and deterministic string-to-color hashing. No runtime dependencies.
 
-## 🚀 Features
+## ✨ Features
 
-* Immutable `Color` value object with `Rgb` and `Hsl` companions
-* Lossless conversion between hex, RGB and HSL
-* Multi-format string parsing via `fromString()` / `tryFromString()`
-* CSS `rgb()` / `rgba()` output with optional alpha channel
-* WCAG 2.x relative luminance and contrast ratio
-* `optimalTextColor()` — pick readable text color for any background
-* Deterministic string → color hashing (SHA-256/HSL or CRC32)
+- Immutable `Color` value object with `Rgb` and `Hsl` companions
+- Lossless conversion between hex, RGB and HSL
+- Multi-format string parsing via `fromString()` / `tryFromString()`
+- CSS `rgb()` / `rgba()` output with optional alpha channel
+- WCAG 2.x relative luminance and contrast ratio
+- `optimalTextColor()` picks a readable text color for any background
+- Deterministic string → color hashing (SHA-256/HSL or CRC32)
 
 ## 🔥 Installation
 
@@ -32,6 +31,17 @@ contrast and deterministic string-to-color hashing. No runtime dependencies.
 
 ```bash
 composer require konradmichalik/php-color
+```
+
+## 🚀 Quick start
+
+```php
+use KonradMichalik\Color\Color;
+
+$background = Color::fromString('rgb(34, 34, 34)');
+
+$background->toHex();                     // "#222222"
+$background->optimalTextColor()->toHex(); // "#ffffff"
 ```
 
 ## ⚡ Usage
@@ -54,10 +64,7 @@ $color->scaleRgb(0.5)->toHex();             // halve each RGB channel → "#1a33
 $color->darken(0.5)->toHex();               // alias for scaleRgb()
 ```
 
-`scaleRgb()` multiplies every RGB channel by the factor (clamped to `0–255`),
-while `withLightness()` works in HSL space — use `scaleRgb()` for plain
-per-channel brightness math. `darken()` is an alias. Factors below `0.0` throw
-`InvalidColorValue`:
+`scaleRgb()` multiplies every RGB channel by the factor (clamped to `0` to `255`), while `withLightness()` works in HSL space, so use `scaleRgb()` for plain per-channel brightness math. `darken()` is an alias. Factors below `0.0` throw `InvalidColorValue`:
 
 ```php
 use KonradMichalik\Color\ColorHasher;
@@ -65,14 +72,11 @@ use KonradMichalik\Color\ColorHasher;
 ColorHasher::crc32()->hash($string)->scaleRgb(0.5)->toHex(); // darkened avatar color
 ```
 
-Short hex (`#abc`), missing `#` and surrounding whitespace are all accepted.
-Invalid values throw `KonradMichalik\Color\Exception\InvalidColorValue`.
+Short hex (`#abc`), missing `#` and surrounding whitespace are all accepted. Invalid values throw `KonradMichalik\Color\Exception\InvalidColorValue`.
 
 ### Parsing arbitrary strings
 
-`fromString()` accepts hex, `rgb(r, g, b)` and `hsl(h, s%, l%)` in one call —
-whitespace is ignored, prefixes are case-insensitive and the HSL percent signs
-are optional:
+`fromString()` accepts hex, `rgb(r, g, b)` and `hsl(h, s%, l%)` in one call. Whitespace is ignored, prefixes are case-insensitive and the HSL percent signs are optional:
 
 ```php
 Color::fromString('#ff0000');          // red
@@ -82,7 +86,7 @@ Color::fromString('hsl(0, 100%, 50%)'); // red
 Color::fromString('HSL(0,100,50)');    // red
 ```
 
-Use `tryFromString()` for fallbacks — it returns `null` instead of throwing:
+Use `tryFromString()` for fallbacks; it returns `null` instead of throwing:
 
 ```php
 Color::tryFromString($userInput) ?? Color::fromHex('#cccccc');
@@ -99,27 +103,24 @@ $rgb->toCssString(0.8);     // "rgba(255, 0, 0, 0.8)"
 Color::fromHex('#ff0000')->toRgbaString(0.8); // "rgba(255, 0, 0, 0.8)"
 ```
 
-The model stays RGB-only; alpha is an output concern. Values outside `0.0–1.0`
-throw `KonradMichalik\Color\Exception\InvalidColorValue`.
+The model stays RGB-only; alpha is an output concern. Values outside `0.0` to `1.0` throw `KonradMichalik\Color\Exception\InvalidColorValue`.
 
 ### Contrast & readable text
 
 ```php
 $background = Color::fromHex('#222222');
 
-$background->relativeLuminance();                  // 0.0185…
+$background->relativeLuminance();                  // 0.0159…
 $background->contrastRatio(Color::fromHex('#fff')); // 15.9…
 $background->isDark();                              // true
 $background->optimalTextColor()->toHex();          // "#ffffff"
 ```
 
-`optimalTextColor()` returns whichever candidate (black/white by default, or two
-custom colors) has the higher contrast against the background.
+`optimalTextColor()` returns whichever candidate (black/white by default, or two custom colors) has the higher contrast against the background.
 
 ### Deterministic colors from strings
 
-Great for avatar backgrounds or tag colors — the same input always yields the
-same color:
+For avatar backgrounds or tag colors, the same input always yields the same color:
 
 ```php
 use KonradMichalik\Color\ColorHasher;
@@ -131,13 +132,12 @@ $hasher = ColorHasher::hsl(saturation: 70, lightness: 45);
 $hasher = ColorHasher::crc32();            // lightweight CRC32 → hex
 ```
 
-Need a custom mapping? Implement `KonradMichalik\Color\Hashing\HashStrategy` and
-pass it to `new ColorHasher($strategy)`.
+Need a custom mapping? Implement `KonradMichalik\Color\Hashing\HashStrategy` and pass it to `new ColorHasher($strategy)`.
 
 ## 🧑‍💻 Contributing
 
 Please have a look at [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-## 📄 License
+## ⭐ License
 
 This project is licensed under [GPL-2.0-or-later](LICENSE.md).
