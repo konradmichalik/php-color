@@ -12,9 +12,9 @@ concurrency:
 
 jobs:
   tests:
-    uses: konradmichalik/reusable-github-actions/.github/workflows/tests-php.yml@4fc276155ef99a45885311ff9fb0971cf3ae72ab # 1.1.1
+    uses: konradmichalik/reusable-github-actions/.github/workflows/tests-php.yml@394d63f6cb2a12efb5c52be1b8991164573108f9 # 1.4.0
     permissions:
       contents: read
     with:
-      php-versions: '["8.2", "8.3", "8.4", "8.5"]'
+      php-versions: '["8.2", "8.3", "8.4", "8.5", "8.6"]'
       dependencies: '["highest", "lowest"]'
