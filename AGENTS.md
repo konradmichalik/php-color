@@ -4,7 +4,7 @@
 
 `konradmichalik/php-color` is a small, framework-agnostic PHP library for color conversion (hex, RGB, HSL), luminance, contrast and deterministic string-to-color hashing. Composer package type `library`.
 
-- PHP `~8.2 || ~8.3 || ~8.4 || ~8.5` (Composer platform pinned to 8.2)
+- PHP `~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0` (Composer platform pinned to 8.2)
 - No runtime dependencies
 - Namespace `KonradMichalik\Color\` maps to `src/`, tests use `KonradMichalik\Color\Tests\` in `tests/src/`
 
@@ -34,7 +34,7 @@ composer migration       # rector process -c rector.php
 
 - PHPUnit 11, 12 or 13, config in `phpunit.xml`, suite `tests/src`. Risky tests and warnings fail the run
 - Coverage reports go to `.build/coverage` (Clover)
-- CI (`.github/workflows/tests.yml`) calls a reusable workflow from `konradmichalik/reusable-github-actions` on pushes to `main` and `renovate/**` and on pull requests, across PHP 8.2 to 8.5 with `highest` and `lowest` dependencies. `cgl.yml` calls the matching reusable CGL workflow, whose steps are defined in that repository
+- CI (`.github/workflows/tests.yml`) calls a reusable workflow from `konradmichalik/reusable-github-actions` on pushes to `main` and `renovate/**` and on pull requests, across PHP 8.2 to 8.6 with `highest` and `lowest` dependencies. `cgl.yml` calls the matching reusable CGL workflow, whose steps are defined in that repository
 - Write a test for new behavior and for every bug fix
 
 ## Code style and linting
