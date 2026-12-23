@@ -18,6 +18,8 @@ use KonradMichalik\Color\Exception\InvalidColorValue;
 use PHPUnit\Framework\Attributes\{DataProvider, Test};
 use PHPUnit\Framework\TestCase;
 
+use function sprintf;
+
 final class ColorTest extends TestCase
 {
     #[Test]
@@ -287,5 +289,61 @@ final class ColorTest extends TestCase
     {
         self::assertSame('rgba(255, 0, 0, 1)', Color::fromHex('#ff0000')->toRgbaString());
         self::assertSame('rgba(255, 0, 0, 0.8)', Color::fromHex('#ff0000')->toRgbaString(0.8));
+    }
+
+    #[Test]
+    #[DataProvider('nonFiniteProvider')]
+    public function scaleRgbRejectsNonFiniteFactor(float $factor): void
+    {
+        $this->expectException(InvalidColorValue::class);
+
+        Color::fromHex('#3366cc')->scaleRgb($factor);
+    }
+
+    #[Test]
+    #[DataProvider('hugeFactorProvider')]
+    public function scaleRgbClampsHugeFactorsToWhite(float $factor): void
+    {
+        self::assertSame('#ffffff', Color::fromHex('#336699')->scaleRgb($factor)->toHex());
+    }
+
+    #[Test]
+    public function scaleRgbKeepsBlackChannelsBlackForHugeFactors(): void
+    {
+        self::assertSame('#ff0000', Color::fromHex('#330000')->scaleRgb(1e18)->toHex());
+    }
+
+    #[Test]
+    #[DataProvider('nonFiniteProvider')]
+    public function fromHslRejectsNonFiniteComponents(float $value): void
+    {
+        foreach ([[$value, 50.0, 50.0], [10.0, $value, 50.0], [10.0, 50.0, $value]] as [$h, $s, $l]) {
+            try {
+                Color::fromHsl($h, $s, $l);
+                self::fail(sprintf('fromHsl(%s, %s, %s) was accepted.', $h, $s, $l));
+            } catch (InvalidColorValue) {
+                $this->addToAssertionCount(1);
+            }
+        }
+    }
+
+    /**
+     * @return iterable<string, array{float}>
+     */
+    public static function nonFiniteProvider(): iterable
+    {
+        yield 'NAN' => [\NAN];
+        yield 'INF' => [\INF];
+        yield '-INF' => [-\INF];
+    }
+
+    /**
+     * @return iterable<string, array{float}>
+     */
+    public static function hugeFactorProvider(): iterable
+    {
+        yield '1e17' => [1e17];
+        yield '1e18' => [1e18];
+        yield '1e300' => [1e300];
     }
 }

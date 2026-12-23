@@ -64,7 +64,7 @@ $color->scaleRgb(0.5)->toHex();             // halve each RGB channel → "#1a33
 $color->darken(0.5)->toHex();               // alias for scaleRgb()
 ```
 
-`scaleRgb()` multiplies every RGB channel by the factor (clamped to `0` to `255`), while `withLightness()` works in HSL space, so use `scaleRgb()` for plain per-channel brightness math. `darken()` is an alias. Factors below `0.0` throw `InvalidColorValue`:
+`scaleRgb()` multiplies every RGB channel by the factor (clamped to `0` to `255`), while `withLightness()` works in HSL space, so use `scaleRgb()` for plain per-channel brightness math. `darken()` is an alias. Factors below `0.0`, `NAN` and `INF` throw `InvalidColorValue`:
 
 ```php
 use KonradMichalik\Color\ColorHasher;
@@ -103,7 +103,7 @@ $rgb->toCssString(0.8);     // "rgba(255, 0, 0, 0.8)"
 Color::fromHex('#ff0000')->toRgbaString(0.8); // "rgba(255, 0, 0, 0.8)"
 ```
 
-The model stays RGB-only; alpha is an output concern. Values outside `0.0` to `1.0` throw `KonradMichalik\Color\Exception\InvalidColorValue`.
+The model stays RGB-only; alpha is an output concern. Values outside `0.0` to `1.0`, `NAN` and `INF` throw `KonradMichalik\Color\Exception\InvalidColorValue`.
 
 ### Contrast & readable text
 
