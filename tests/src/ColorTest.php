@@ -156,6 +156,38 @@ final class ColorTest extends TestCase
     }
 
     #[Test]
+    public function isDarkAgreesWithOptimalTextColorForEveryGrey(): void
+    {
+        for ($value = 0; $value <= 255; ++$value) {
+            $grey = Color::fromRgb($value, $value, $value);
+
+            self::assertSame(
+                '#ffffff' === $grey->optimalTextColor()->toHex(),
+                $grey->isDark(),
+                sprintf('isDark() and optimalTextColor() disagree for %s.', $grey->toHex()),
+            );
+        }
+    }
+
+    #[Test]
+    public function midToneGreyIsLightWithTheDefaultThreshold(): void
+    {
+        $grey = Color::fromHex('#808080');
+
+        self::assertTrue($grey->isLight());
+        self::assertSame('#000000', $grey->optimalTextColor()->toHex());
+    }
+
+    #[Test]
+    public function isDarkAcceptsACustomThreshold(): void
+    {
+        $grey = Color::fromHex('#808080');
+
+        self::assertTrue($grey->isDark(0.5));
+        self::assertFalse($grey->isDark(Color::DARK_LUMINANCE_THRESHOLD));
+    }
+
+    #[Test]
     public function withLightnessReturnsNewInstance(): void
     {
         $color = Color::fromHex('#3366cc');
