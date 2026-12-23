@@ -140,11 +140,6 @@ final readonly class Color implements Stringable
         return sprintf('#%02x%02x%02x', $this->rgb->red, $this->rgb->green, $this->rgb->blue);
     }
 
-    public function toRgbaString(float $alpha = 1.0): string
-    {
-        return $this->rgb->toCssString($alpha);
-    }
-
     public function toHsl(): Hsl
     {
         $r = $this->rgb->red / 255;
@@ -248,7 +243,8 @@ final readonly class Color implements Stringable
     }
 
     /**
-     * Alias for {@see scaleRgb()} — darkens (factor < 1.0) or brightens (factor > 1.0) in RGB space.
+     * @deprecated since 0.4.0, use {@see scaleRgb()}. Despite its name it brightens for factors above 1.0
+     *             and keeps only the given share of the brightness, so `darken(0.2)` is not "20 % darker"
      */
     public function darken(float $factor): self
     {

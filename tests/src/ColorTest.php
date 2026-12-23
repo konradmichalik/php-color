@@ -319,13 +319,6 @@ final class ColorTest extends TestCase
     }
 
     #[Test]
-    public function toRgbaStringDelegatesToRgb(): void
-    {
-        self::assertSame('rgba(255, 0, 0, 1)', Color::fromHex('#ff0000')->toRgbaString());
-        self::assertSame('rgba(255, 0, 0, 0.8)', Color::fromHex('#ff0000')->toRgbaString(0.8));
-    }
-
-    #[Test]
     #[DataProvider('nonFiniteProvider')]
     public function scaleRgbRejectsNonFiniteFactor(float $factor): void
     {
