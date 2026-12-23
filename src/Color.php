@@ -16,6 +16,7 @@ namespace KonradMichalik\Color;
 use KonradMichalik\Color\Exception\InvalidColorValue;
 use Stringable;
 
+use function is_finite;
 use function sprintf;
 
 /**
@@ -235,7 +236,7 @@ final readonly class Color implements Stringable
      */
     public function scaleRgb(float $factor): self
     {
-        if ($factor < 0.0) {
+        if (!is_finite($factor) || $factor < 0.0) {
             throw InvalidColorValue::forScaleFactor($factor);
         }
 
@@ -273,7 +274,7 @@ final readonly class Color implements Stringable
 
     private function scaleChannel(int $channel, float $factor): int
     {
-        return max(0, min(255, (int) round($channel * $factor)));
+        return (int) round(min(255.0, $channel * $factor));
     }
 
     private function linearize(int $channel): float

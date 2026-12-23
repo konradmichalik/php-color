@@ -16,6 +16,7 @@ namespace KonradMichalik\Color;
 use KonradMichalik\Color\Exception\InvalidColorValue;
 use Stringable;
 
+use function is_finite;
 use function sprintf;
 
 /**
@@ -50,7 +51,7 @@ final readonly class Hsl implements Stringable
 
     private function assertRange(string $component, float $value, float $min, float $max): void
     {
-        if ($value < $min || $value > $max) {
+        if (!is_finite($value) || $value < $min || $value > $max) {
             throw InvalidColorValue::forHslComponent($component, $value, $min, $max);
         }
     }

@@ -15,7 +15,7 @@ namespace KonradMichalik\Color\Tests;
 
 use KonradMichalik\Color\Exception\InvalidColorValue;
 use KonradMichalik\Color\Rgb;
-use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Attributes\{DataProvider, Test};
 use PHPUnit\Framework\TestCase;
 
 final class RgbTest extends TestCase
@@ -79,5 +79,33 @@ final class RgbTest extends TestCase
         $this->expectException(InvalidColorValue::class);
 
         (new Rgb(255, 0, 0))->toCssString(-0.1);
+    }
+
+    #[Test]
+    #[DataProvider('nonFiniteAlphaProvider')]
+    public function toCssStringRejectsNonFiniteAlpha(float $alpha): void
+    {
+        $this->expectException(InvalidColorValue::class);
+
+        (new Rgb(255, 0, 0))->toCssString($alpha);
+    }
+
+    /**
+     * @return iterable<string, array{float}>
+     */
+    public static function nonFiniteAlphaProvider(): iterable
+    {
+        yield 'NAN' => [\NAN];
+        yield 'INF' => [\INF];
+        yield '-INF' => [-\INF];
+    }
+
+    #[Test]
+    public function nonFiniteAlphaIsNamedInTheExceptionMessage(): void
+    {
+        $this->expectException(InvalidColorValue::class);
+        $this->expectExceptionMessage('The alpha value "NAN" is out of range');
+
+        (new Rgb(255, 0, 0))->toCssString(\NAN);
     }
 }

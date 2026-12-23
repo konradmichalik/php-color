@@ -15,7 +15,9 @@ namespace KonradMichalik\Color\Exception;
 
 use InvalidArgumentException;
 
+use function is_finite;
 use function sprintf;
+use function var_export;
 
 /**
  * Thrown when a color value cannot be parsed or is out of range.
@@ -41,7 +43,7 @@ final class InvalidColorValue extends InvalidArgumentException implements Except
             sprintf(
                 'The HSL %s value "%s" is out of range (expected %s-%s).',
                 $component,
-                $value,
+                self::formatFloat($value),
                 $min,
                 $max,
             ),
@@ -57,7 +59,7 @@ final class InvalidColorValue extends InvalidArgumentException implements Except
     public static function forAlpha(float $alpha): self
     {
         return new self(
-            sprintf('The alpha value "%s" is out of range (expected 0.0-1.0).', $alpha),
+            sprintf('The alpha value "%s" is out of range (expected 0.0-1.0).', self::formatFloat($alpha)),
             1718000005,
         );
     }
@@ -65,8 +67,13 @@ final class InvalidColorValue extends InvalidArgumentException implements Except
     public static function forScaleFactor(float $factor): self
     {
         return new self(
-            sprintf('The scale factor "%s" is out of range (expected >= 0.0).', $factor),
+            sprintf('The scale factor "%s" is out of range (expected >= 0.0).', self::formatFloat($factor)),
             1718000006,
         );
+    }
+
+    private static function formatFloat(float $value): string
+    {
+        return is_finite($value) ? (string) $value : var_export($value, true);
     }
 }

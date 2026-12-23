@@ -15,7 +15,7 @@ namespace KonradMichalik\Color\Tests;
 
 use KonradMichalik\Color\Exception\InvalidColorValue;
 use KonradMichalik\Color\Hsl;
-use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Attributes\{DataProvider, Test};
 use PHPUnit\Framework\TestCase;
 
 final class HslTest extends TestCase
@@ -51,5 +51,42 @@ final class HslTest extends TestCase
         $this->expectException(InvalidColorValue::class);
 
         new Hsl(0.0, 50.0, -1.0);
+    }
+
+    #[Test]
+    #[DataProvider('nonFiniteProvider')]
+    public function rejectsNonFiniteHue(float $value): void
+    {
+        $this->expectException(InvalidColorValue::class);
+
+        new Hsl($value, 50.0, 50.0);
+    }
+
+    #[Test]
+    #[DataProvider('nonFiniteProvider')]
+    public function rejectsNonFiniteSaturation(float $value): void
+    {
+        $this->expectException(InvalidColorValue::class);
+
+        new Hsl(0.0, $value, 50.0);
+    }
+
+    #[Test]
+    #[DataProvider('nonFiniteProvider')]
+    public function rejectsNonFiniteLightness(float $value): void
+    {
+        $this->expectException(InvalidColorValue::class);
+
+        new Hsl(0.0, 50.0, $value);
+    }
+
+    /**
+     * @return iterable<string, array{float}>
+     */
+    public static function nonFiniteProvider(): iterable
+    {
+        yield 'NAN' => [\NAN];
+        yield 'INF' => [\INF];
+        yield '-INF' => [-\INF];
     }
 }

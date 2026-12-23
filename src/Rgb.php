@@ -16,6 +16,7 @@ namespace KonradMichalik\Color;
 use KonradMichalik\Color\Exception\InvalidColorValue;
 use Stringable;
 
+use function is_finite;
 use function sprintf;
 
 /**
@@ -57,7 +58,7 @@ final readonly class Rgb implements Stringable
             return (string) $this;
         }
 
-        if ($alpha < 0.0 || $alpha > 1.0) {
+        if (!is_finite($alpha) || $alpha < 0.0 || $alpha > 1.0) {
             throw InvalidColorValue::forAlpha($alpha);
         }
 
