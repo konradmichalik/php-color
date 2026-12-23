@@ -18,6 +18,7 @@ use Stringable;
 
 use function is_finite;
 use function sprintf;
+use function strlen;
 
 /**
  * Immutable color value object with conversion, luminance and contrast helpers.
@@ -30,6 +31,8 @@ final readonly class Color implements Stringable
      * Relative luminance at which black and white text have equal contrast (sqrt(1.05 * 0.05) - 0.05).
      */
     public const DARK_LUMINANCE_THRESHOLD = 0.179;
+
+    private const HEX_PATTERN = '/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i';
 
     private function __construct(
         private Rgb $rgb,
@@ -55,23 +58,11 @@ final readonly class Color implements Stringable
      */
     public static function fromHex(string $hex): self
     {
-        $normalized = ltrim(trim($hex), '#');
-
-        if (1 === preg_match('/^[0-9a-fA-F]{3}$/', $normalized)) {
-            $normalized = $normalized[0].$normalized[0]
-                .$normalized[1].$normalized[1]
-                .$normalized[2].$normalized[2];
-        }
-
-        if (1 !== preg_match('/^[0-9a-fA-F]{6}$/', $normalized)) {
+        if (1 !== preg_match(self::HEX_PATTERN, trim($hex), $matches)) {
             throw InvalidColorValue::forHex($hex);
         }
 
-        return new self(new Rgb(
-            (int) hexdec(substr($normalized, 0, 2)),
-            (int) hexdec(substr($normalized, 2, 2)),
-            (int) hexdec(substr($normalized, 4, 2)),
-        ));
+        return self::fromHexDigits($matches[1]);
     }
 
     public static function fromHsl(float $hue, float $saturation, float $lightness): self
@@ -88,17 +79,16 @@ final readonly class Color implements Stringable
     {
         $trimmed = trim($value);
 
-        $hex = ltrim($trimmed, '#');
-        if (1 === preg_match('/^[0-9a-fA-F]{3}$/', $hex) || 1 === preg_match('/^[0-9a-fA-F]{6}$/', $hex)) {
-            return self::fromHex($trimmed);
-        }
-
         if (1 === preg_match('/^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/i', $trimmed, $matches)) {
             return self::fromRgb((int) $matches[1], (int) $matches[2], (int) $matches[3]);
         }
 
         if (1 === preg_match('/^hsl\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)%?\s*,\s*(\d+(?:\.\d+)?)%?\s*\)$/i', $trimmed, $matches)) {
             return self::fromHsl((float) $matches[1], (float) $matches[2], (float) $matches[3]);
+        }
+
+        if (1 === preg_match(self::HEX_PATTERN, $trimmed, $matches)) {
+            return self::fromHexDigits($matches[1]);
         }
 
         throw InvalidColorValue::forString($value);
@@ -268,6 +258,19 @@ final readonly class Color implements Stringable
     public function equals(self $other): bool
     {
         return $this->rgb->equals($other->rgb);
+    }
+
+    private static function fromHexDigits(string $digits): self
+    {
+        if (3 === strlen($digits)) {
+            $digits = $digits[0].$digits[0].$digits[1].$digits[1].$digits[2].$digits[2];
+        }
+
+        return new self(new Rgb(
+            (int) hexdec(substr($digits, 0, 2)),
+            (int) hexdec(substr($digits, 2, 2)),
+            (int) hexdec(substr($digits, 4, 2)),
+        ));
     }
 
     private static function hueToChannel(float $p, float $q, float $t): float

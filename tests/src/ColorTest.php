@@ -60,6 +60,7 @@ final class ColorTest extends TestCase
         yield 'too short' => ['#ab'];
         yield 'wrong length' => ['#abcde'];
         yield 'non-hex chars' => ['#gghhii'];
+        yield 'repeated hash' => ['##abc'];
     }
 
     #[Test]
@@ -300,6 +301,7 @@ final class ColorTest extends TestCase
     {
         yield 'named color' => ['transparent'];
         yield 'gibberish' => ['foo'];
+        yield 'repeated hash' => ['####fff'];
         yield 'empty' => [''];
     }
 

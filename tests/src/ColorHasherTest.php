@@ -16,7 +16,7 @@ namespace KonradMichalik\Color\Tests;
 use KonradMichalik\Color\ColorHasher;
 use KonradMichalik\Color\Exception\InvalidColorValue;
 use KonradMichalik\Color\Hashing\{Crc32Strategy, Sha256HslStrategy};
-use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Attributes\{DataProvider, Test};
 use PHPUnit\Framework\TestCase;
 
 final class ColorHasherTest extends TestCase
@@ -86,5 +86,22 @@ final class ColorHasherTest extends TestCase
         $this->expectException(InvalidColorValue::class);
 
         new Sha256HslStrategy(lightness: -1.0);
+    }
+
+    #[Test]
+    #[DataProvider('crc32Provider')]
+    public function crc32StrategyReturnsKnownColors(string $input, string $expectedHex): void
+    {
+        self::assertSame($expectedHex, (new Crc32Strategy())->hash($input)->toHex());
+    }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function crc32Provider(): iterable
+    {
+        yield 'word' => ['anything', '#a9cf63'];
+        yield 'single character' => ['x', '#dc1683'];
+        yield 'empty string' => ['', '#000000'];
     }
 }
