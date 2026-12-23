@@ -15,8 +15,6 @@ namespace KonradMichalik\Color\Hashing;
 
 use KonradMichalik\Color\Color;
 
-use function sprintf;
-
 /**
  * Derives a color from the lowest 24 bits of the CRC32 checksum of the input.
  * Mirrors the lightweight "crc32 to hex" approach for fast, deterministic colors.
@@ -25,6 +23,8 @@ final readonly class Crc32Strategy implements HashStrategy
 {
     public function hash(string $input): Color
     {
-        return Color::fromHex(sprintf('#%06X', crc32($input) & 0xFFFFFF));
+        $checksum = crc32($input);
+
+        return Color::fromRgb(($checksum >> 16) & 0xFF, ($checksum >> 8) & 0xFF, $checksum & 0xFF);
     }
 }
