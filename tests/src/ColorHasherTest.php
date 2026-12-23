@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace KonradMichalik\Color\Tests;
 
 use KonradMichalik\Color\ColorHasher;
+use KonradMichalik\Color\Exception\InvalidColorValue;
 use KonradMichalik\Color\Hashing\{Crc32Strategy, Sha256HslStrategy};
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -69,5 +70,21 @@ final class ColorHasherTest extends TestCase
         $color = (new Crc32Strategy())->hash('anything');
 
         self::assertMatchesRegularExpression('/^#[0-9a-f]{6}$/', $color->toHex());
+    }
+
+    #[Test]
+    public function hslStrategyRejectsSaturationOutOfRangeOnConstruction(): void
+    {
+        $this->expectException(InvalidColorValue::class);
+
+        ColorHasher::hsl(saturation: 150.0);
+    }
+
+    #[Test]
+    public function hslStrategyRejectsLightnessOutOfRangeOnConstruction(): void
+    {
+        $this->expectException(InvalidColorValue::class);
+
+        new Sha256HslStrategy(lightness: -1.0);
     }
 }
