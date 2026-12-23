@@ -118,6 +118,8 @@ $background->optimalTextColor()->toHex();          // "#ffffff"
 
 `optimalTextColor()` returns whichever candidate (black/white by default, or two custom colors) has the higher contrast against the background.
 
+`isDark()` and `isLight()` compare the relative luminance with a threshold of `0.179` (`Color::DARK_LUMINANCE_THRESHOLD`), the point where black and white text have equal contrast. A dark color is therefore one that needs white text. Relative luminance is linear, so a threshold of `0.5` would only match very light colors (about `#bcbcbc`). Pass your own threshold as the argument if you need that.
+
 ### Deterministic colors from strings
 
 For avatar backgrounds or tag colors, the same input always yields the same color:

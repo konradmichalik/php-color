@@ -25,6 +25,11 @@ use function sprintf;
  */
 final readonly class Color implements Stringable
 {
+    /**
+     * Relative luminance at which black and white text have equal contrast (sqrt(1.05 * 0.05) - 0.05).
+     */
+    public const DARK_LUMINANCE_THRESHOLD = 0.179;
+
     private function __construct(
         private Rgb $rgb,
     ) {}
@@ -198,12 +203,17 @@ final readonly class Color implements Stringable
         return ($lighter + 0.05) / ($darker + 0.05);
     }
 
-    public function isDark(float $threshold = 0.5): bool
+    /**
+     * Whether the relative luminance (linear, not perceptual) is below the threshold.
+     *
+     * The default matches {@see optimalTextColor()}: a dark color gets white text.
+     */
+    public function isDark(float $threshold = self::DARK_LUMINANCE_THRESHOLD): bool
     {
         return $this->relativeLuminance() < $threshold;
     }
 
-    public function isLight(float $threshold = 0.5): bool
+    public function isLight(float $threshold = self::DARK_LUMINANCE_THRESHOLD): bool
     {
         return !$this->isDark($threshold);
     }
