@@ -22,7 +22,7 @@
 		}
 	],
 	"require": {
-		"php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0"
+		"php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0"
 	},
 	"require-dev": {
 		"armin/editorconfig-cli": "^2.2.2",
@@ -48,7 +48,7 @@
 			"ergebnis/composer-normalize": true
 		},
 		"platform": {
-			"php": "8.2"
+			"php": "8.3"
 		},
 		"sort-packages": true
 	},

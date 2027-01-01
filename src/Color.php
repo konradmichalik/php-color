@@ -30,9 +30,9 @@ final readonly class Color implements Stringable
     /**
      * Relative luminance at which black and white text have equal contrast (sqrt(1.05 * 0.05) - 0.05).
      */
-    public const DARK_LUMINANCE_THRESHOLD = 0.179;
+    public const float DARK_LUMINANCE_THRESHOLD = 0.179;
 
-    private const HEX_PATTERN = '/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i';
+    private const string HEX_PATTERN = '/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i';
 
     private function __construct(
         private Rgb $rgb,
